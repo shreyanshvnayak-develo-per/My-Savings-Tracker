@@ -1,0 +1,499 @@
+<div id="app"></div>
+
+<style>
+  /* Modern, sleek look: one clean sans-serif at varied weights, soft pastel
+     lavender background, purple as the lead colour. The browser fetches the
+     font when the artifact renders. */
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg:        #f6f3fd;   /* soft pastel lavender field */
+    --card:      #ffffff;   /* clean white cards */
+    --card-soft: #faf8ff;   /* faint tint for inputs */
+    --line:      #ece6f8;   /* very light hairline */
+    --ink:       #2a2440;   /* deep slate-purple text */
+    --muted:     #8b84a3;   /* secondary text */
+    --purple:    #7c3aed;   /* primary purple */
+    --purple-500:#8b5cf6;
+    --purple-400:#a78bfa;
+    --purple-100:#ede9fe;   /* soft tint background */
+    --purple-700:#6d28d9;   /* text on soft tint */
+    --rose:      #db2777;   /* gentle secondary accent */
+    --danger:    #ef4444;
+    --shadow:    0 6px 24px rgba(124,58,237,.10);
+    --shadow-sm: 0 2px 12px rgba(124,58,237,.07);
+    --radius:    18px;
+    --radius-sm: 12px;
+  }
+
+  #app { all: initial; }
+  #app, #app * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+  #app {
+    display: block;
+    color: var(--ink);
+    /* soft pastel mesh: a lavender glow top-left, a faint rose glow top-right */
+    background:
+      radial-gradient(90% 60% at 12% -10%, rgba(167,139,250,.30), transparent 60%),
+      radial-gradient(80% 55% at 100% -5%, rgba(236,72,153,.10), transparent 55%),
+      var(--bg);
+    background-attachment: fixed;
+    padding: 34px 20px 56px;
+    min-height: 100%;
+    line-height: 1.5;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ---- Headline ---- */
+  .head { margin-bottom: 26px; }
+  .logo {
+    font-size: clamp(34px, 9vw, 56px); font-weight: 800;
+    letter-spacing: -1.5px; line-height: 1.02; margin: 0;
+  }
+  .logo .w1, .logo .w3 { color: var(--ink); }
+  .logo .w2 {
+    /* sleek gradient word for "Savings" */
+    background: linear-gradient(120deg, #8b5cf6 0%, #c084fc 55%, #e879f9 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: #8b5cf6;
+    padding: 0 .12em;
+  }
+  .head .sub { color: var(--muted); font-size: 15px; margin-top: 8px; font-weight: 500; }
+
+  /* ---- Summary cards ---- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 6px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow-sm);
+  }
+  .stat .label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .3px; }
+  .stat .value { font-size: 28px; font-weight: 800; margin-top: 8px; letter-spacing: -.5px; }
+  .stat.total .value { color: var(--purple); }
+  .stat.month .value { color: var(--rose); }
+  .stat .hint { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+  @media (max-width: 560px){ .cards { grid-template-columns: 1fr; } }
+
+  /* ---- Section titles ---- */
+  .sec-title {
+    font-size: 16px; font-weight: 700; color: var(--ink);
+    margin: 30px 0 14px; display: flex; align-items: center; gap: 10px; letter-spacing: -.2px;
+  }
+  .sec-title::before { content: ""; width: 6px; height: 18px; border-radius: 6px;
+    background: linear-gradient(var(--purple-500), var(--purple-400)); }
+
+  /* ---- New-goal form ---- */
+  .form {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow-sm);
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px;
+  }
+  .form .full { grid-column: 1 / -1; }
+  .form label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; font-weight: 600; }
+  .form input {
+    width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--card-soft); color: var(--ink); font-size: 15px; font-weight: 500;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .form input::placeholder { color: #bcb5cf; }
+  .form input:focus { outline: none; border-color: var(--purple-400); box-shadow: 0 0 0 4px rgba(139,92,246,.14); background: #fff; }
+  .form .addbtn {
+    grid-column: 1 / -1; padding: 13px; border: none; border-radius: var(--radius-sm);
+    background: linear-gradient(120deg, var(--purple), var(--purple-500));
+    color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform .12s, box-shadow .15s; box-shadow: 0 6px 18px rgba(124,58,237,.28);
+  }
+  .form .addbtn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(124,58,237,.34); }
+  @media (max-width: 560px){ .form { grid-template-columns: 1fr 1fr; } }
+
+  /* ---- Goal cards ---- */
+  .goal {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .goal.done { border-color: var(--purple-400); box-shadow: 0 8px 28px rgba(124,58,237,.16); }
+  .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .goal-name { font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+  .goal-deadline { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+  .goal-del { border: none; background: none; color: #c7c0d8; cursor: pointer; font-size: 17px; line-height: 1;
+    padding: 4px; border-radius: 8px; transition: .15s; }
+  .goal-del:hover { color: var(--danger); background: #fef2f2; }
+
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .2px;
+    padding: 4px 12px; border-radius: 999px; background: var(--purple-100); color: var(--purple-700); margin-top: 8px;
+  }
+
+  .progress-row { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px; }
+  .progress-row .saved { font-size: 20px; font-weight: 800; color: var(--purple); letter-spacing: -.3px; }
+  .progress-row .target { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .progress-row .pct { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .track { height: 12px; background: #f0ecfa; border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8b5cf6, #c084fc); transition: width .5s ease; }
+  .remaining { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+
+  /* ---- Add-money row ---- */
+  .addmoney { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: stretch; }
+  .addmoney input {
+    padding: 10px 13px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--card-soft); color: var(--ink); font-size: 15px; font-weight: 500; transition: .15s;
+  }
+  .addmoney input::placeholder { color: #bcb5cf; }
+  .addmoney input:focus { outline: none; border-color: var(--purple-400); box-shadow: 0 0 0 4px rgba(139,92,246,.14); background: #fff; }
+  .addmoney .amt-in { width: 120px; }
+  .addmoney .note-in { flex: 1; min-width: 130px; }
+  .addmoney button {
+    border: none; border-radius: var(--radius-sm); background: var(--purple-100); color: var(--purple-700);
+    padding: 0 20px; cursor: pointer; font-weight: 700; font-size: 14px; transition: .15s;
+  }
+  .addmoney button:hover { background: var(--purple); color: #fff; }
+
+  /* ---- Deposit history ---- */
+  .deps { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .deps-title { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .dep { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 14px; }
+  .dep .d-left { color: var(--ink); font-weight: 500; }
+  .dep .d-note { color: var(--muted); font-weight: 400; }
+  .dep .d-right { display: flex; align-items: center; gap: 12px; }
+  .dep .d-amt { color: var(--purple); font-weight: 700; }
+  .dep .d-del { border: none; background: none; color: #c7c0d8; cursor: pointer; font-size: 13px; padding: 3px; border-radius: 6px; transition: .15s; }
+  .dep .d-del:hover { color: var(--danger); background: #fef2f2; }
+  .no-deps { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  .empty {
+    background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius);
+    padding: 36px 18px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 500;
+  }
+
+  .saving-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 24px; font-weight: 500; }
+
+  /* ---- Save-status banner ---- */
+  .save-banner { border-radius: var(--radius); padding: 14px 16px; font-size: 14px; margin-top: 18px; line-height: 1.45; }
+  .save-banner.ok { background: var(--purple-100); color: var(--purple-700); }
+  .save-banner.warn { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+
+  /* ---- Backup & restore ---- */
+  .backup { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
+  .backup-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .bk-btn {
+    border: 1px solid var(--line); background: var(--card-soft); color: var(--purple-700);
+    padding: 10px 16px; border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; font-size: 14px;
+    font-family: inherit; transition: .15s;
+  }
+  .bk-btn:hover { background: var(--purple-100); border-color: var(--purple-400); }
+  .bk-panel { display: none; margin-top: 14px; }
+  .bk-hint { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+  .bk-area {
+    width: 100%; min-height: 72px; resize: vertical; padding: 11px 13px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card-soft);
+    color: var(--ink); font-size: 13px; font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.4;
+  }
+  .bk-area:focus { outline: none; border-color: var(--purple-400); box-shadow: 0 0 0 4px rgba(139,92,246,.14); background: #fff; }
+  .bk-go {
+    margin-top: 10px; border: none; border-radius: var(--radius-sm);
+    background: linear-gradient(120deg, var(--purple), var(--purple-500)); color: #fff;
+    padding: 10px 18px; cursor: pointer; font-weight: 700; font-size: 14px; font-family: inherit;
+    box-shadow: 0 6px 16px rgba(124,58,237,.26); transition: .15s;
+  }
+  .bk-go:hover { filter: brightness(1.06); }
+
+  /* ---- Flash toast ---- */
+  .flash {
+    position: sticky; bottom: 14px; margin: 16px auto 0; width: fit-content; max-width: 90%;
+    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .3s; box-shadow: var(--shadow);
+  }
+</style>
+
+<script>
+/* =========================================================================
+   STUDENT SAVINGS TRACKER  (soft pastel / purple / modern theme)
+   - Make goals, add money toward them, watch the bar fill up.
+   - Saves automatically: window.storage inside Claude, else localStorage.
+   - Everything lives under one key ("savings_goals"). Currency is INR (₹).
+   ========================================================================= */
+
+const state = { goals: [] };
+
+// ---- Money + date helpers ----
+function rupees(n) {
+  return "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+function thisMonthPrefix() { return todayISO().slice(0, 7); }
+function formatDate(iso) {
+  const d = new Date(iso + "T00:00:00");
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function savedFor(goal) { return goal.deposits.reduce((s, d) => s + d.amt, 0); }
+
+// ---- Storage: works inside Claude AND as a standalone file ----
+const hasClaudeStore =
+  typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
+
+const Store = {
+  async get(key) {
+    if (hasClaudeStore) {
+      try { const r = await window.storage.get(key); return r ? r.value : null; } catch (e) { return null; }
+    }
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  },
+  async set(key, value) {
+    if (hasClaudeStore) {
+      try { await window.storage.set(key, value); return true; } catch (e) { console.error(e); return false; }
+    }
+    try { localStorage.setItem(key, value); return true; } catch (e) { console.error(e); return false; }
+  },
+};
+
+async function loadData() {
+  const raw = await Store.get("savings_goals");
+  state.goals = raw ? JSON.parse(raw) : [];
+}
+async function saveData() {
+  const ok = await Store.set("savings_goals", JSON.stringify(state.goals));
+  if (!ok) alert("Saving failed — please use the Backup option to keep your data.");
+}
+
+// Work out which saving method is actually usable here, so we can tell the user
+// honestly whether their history will survive a close-and-reopen.
+//   "claude" = saved by Claude's viewer · "local" = saved by this browser · "none" = not saved
+let saveMode = "none";
+function detectSaveMode() {
+  if (hasClaudeStore) { saveMode = "claude"; return; }
+  try {
+    localStorage.setItem("__save_test__", "1");
+    localStorage.removeItem("__save_test__");
+    saveMode = "local";
+  } catch (e) { saveMode = "none"; }
+}
+
+// ---- Actions ----
+async function addGoal() {
+  const name = document.getElementById("g-name").value.trim();
+  const target = parseFloat(document.getElementById("g-target").value);
+  const deadline = document.getElementById("g-deadline").value;
+  if (!name) { alert("Please give your goal a name."); return; }
+  if (!target || target <= 0) { alert("Please enter a target amount greater than 0."); return; }
+  state.goals.push({ id: Date.now(), name, target, deadline: deadline || "", deposits: [] });
+  await saveData();
+  document.getElementById("g-name").value = "";
+  document.getElementById("g-target").value = "";
+  document.getElementById("g-deadline").value = "";
+  render();
+}
+async function deleteGoal(id) {
+  const g = state.goals.find(x => x.id === id);
+  if (g && !confirm('Delete the goal "' + g.name + '" and all its saved entries?')) return;
+  state.goals = state.goals.filter(x => x.id !== id);
+  await saveData();
+  render();
+}
+async function addDeposit(goalId) {
+  const amtEl = document.getElementById("dep-amt-" + goalId);
+  const noteEl = document.getElementById("dep-note-" + goalId);
+  const amt = parseFloat(amtEl.value);
+  if (!amt || amt <= 0) { alert("Enter an amount to add."); return; }
+  const goal = state.goals.find(g => g.id === goalId);
+  goal.deposits.push({ id: Date.now(), amt, note: noteEl.value.trim(), date: todayISO() });
+  await saveData();
+  render();
+}
+async function deleteDeposit(goalId, depId) {
+  const goal = state.goals.find(g => g.id === goalId);
+  goal.deposits = goal.deposits.filter(d => d.id !== depId);
+  await saveData();
+  render();
+}
+
+// ---- Backup & restore (a guaranteed safety net, works anywhere) ----
+// Shows your data as a text code you can copy and keep. Pasting it back
+// restores everything — even on another phone or after clearing the browser.
+function toggleBackup() {
+  const p = document.getElementById("backup-panel");
+  const open = p.style.display !== "block";
+  p.style.display = open ? "block" : "none";
+  if (open) document.getElementById("backup-code").value = JSON.stringify(state.goals);
+}
+function copyBackup() {
+  const ta = document.getElementById("backup-code");
+  ta.select();
+  try {
+    navigator.clipboard.writeText(ta.value).then(
+      () => flash("Copied! Paste it somewhere safe."),
+      () => { document.execCommand("copy"); flash("Copied! Paste it somewhere safe."); }
+    );
+  } catch (e) { try { document.execCommand("copy"); flash("Copied!"); } catch (_) {} }
+}
+function toggleRestore() {
+  const p = document.getElementById("restore-panel");
+  p.style.display = p.style.display !== "block" ? "block" : "none";
+}
+async function importBackup() {
+  const txt = document.getElementById("restore-code").value.trim();
+  if (!txt) { alert("Paste your backup code first."); return; }
+  let data;
+  try { data = JSON.parse(txt); } catch (e) { alert("That code doesn't look right. Please paste the full backup code."); return; }
+  if (!Array.isArray(data)) { alert("That code doesn't look like a savings backup."); return; }
+  if (!confirm("This will replace your current goals with the backup. Continue?")) return;
+  state.goals = data;
+  await saveData();
+  render();
+  flash("Restored your saved goals.");
+}
+function flash(msg) {
+  const el = document.getElementById("flash");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.opacity = "1";
+  clearTimeout(window.__flashT);
+  window.__flashT = setTimeout(() => { el.style.opacity = "0"; }, 2200);
+}
+
+// ---- Render ----
+function render() {
+  const totalSaved = state.goals.reduce((s, g) => s + savedFor(g), 0);
+  const savedThisMonth = state.goals.reduce((s, g) =>
+    s + g.deposits.filter(d => d.date.startsWith(thisMonthPrefix())).reduce((a, d) => a + d.amt, 0), 0);
+  const activeGoals = state.goals.filter(g => savedFor(g) < g.target).length;
+
+  document.getElementById("app").innerHTML = `
+    <div class="wrap">
+      <div class="head">
+        <h1 class="logo"><span class="w1">My</span> <span class="w2">Savings</span> <span class="w3">Book</span></h1>
+        <div class="sub">Watch every goal grow, one rupee at a time</div>
+      </div>
+
+      <div class="cards">
+        <div class="stat total">
+          <div class="label">Total saved</div>
+          <div class="value">${rupees(totalSaved)}</div>
+          <div class="hint">across all goals</div>
+        </div>
+        <div class="stat month">
+          <div class="label">Saved this month</div>
+          <div class="value">${rupees(savedThisMonth)}</div>
+          <div class="hint">keep it going</div>
+        </div>
+        <div class="stat">
+          <div class="label">Goals in progress</div>
+          <div class="value">${activeGoals}</div>
+          <div class="hint">${state.goals.length} total</div>
+        </div>
+      </div>
+
+      <div class="sec-title">Start a new goal</div>
+      <div class="form">
+        <div>
+          <label>What are you saving for?</label>
+          <input id="g-name" type="text" placeholder="e.g. New phone, Goa trip" />
+        </div>
+        <div>
+          <label>Target (₹)</label>
+          <input id="g-target" type="number" inputmode="numeric" placeholder="15000" min="1" step="100" />
+        </div>
+        <div>
+          <label>By when? (optional)</label>
+          <input id="g-deadline" type="date" />
+        </div>
+        <button class="addbtn" onclick="addGoal()">Create goal</button>
+      </div>
+
+      <div class="sec-title">My goals</div>
+      ${state.goals.length ? state.goals.map(renderGoal).join("") : `<div class="empty">No goals yet — create your first one above.</div>`}
+
+      ${saveMode === "none" ? `
+        <div class="save-banner warn">
+          <strong>Heads up:</strong> auto-save isn't available here, so your goals won't survive a close on their own. Use <strong>Backup</strong> below to keep them safe.
+        </div>` : `
+        <div class="save-banner ok">
+          <strong>Auto-save is on.</strong> Your goals stay when you close and reopen${saveMode === "local" ? " on this same browser" : ""}. Use Backup below to keep a copy or move to another device.
+        </div>`}
+
+      <div class="sec-title">Backup &amp; restore</div>
+      <div class="backup">
+        <div class="backup-row">
+          <button class="bk-btn" onclick="toggleBackup()">Show backup code</button>
+          <button class="bk-btn" onclick="toggleRestore()">Restore from a code</button>
+        </div>
+        <div id="backup-panel" class="bk-panel">
+          <div class="bk-hint">Copy this whole code and save it somewhere (a note, an email to yourself). It holds all your goals.</div>
+          <textarea id="backup-code" class="bk-area" readonly onclick="this.select()"></textarea>
+          <button class="bk-go" onclick="copyBackup()">Copy code</button>
+        </div>
+        <div id="restore-panel" class="bk-panel">
+          <div class="bk-hint">Paste a backup code here to bring your goals back. This replaces what's currently shown.</div>
+          <textarea id="restore-code" class="bk-area" placeholder="Paste your backup code here..."></textarea>
+          <button class="bk-go" onclick="importBackup()">Restore now</button>
+        </div>
+      </div>
+
+      <div id="flash" class="flash"></div>
+    </div>
+  `;
+}
+
+function renderGoal(g) {
+  const saved = savedFor(g);
+  const pct = Math.min(100, Math.round(saved / g.target * 100));
+  const done = saved >= g.target;
+  const remaining = Math.max(0, g.target - saved);
+  const deps = [...g.deposits].sort((a, b) => (b.date.localeCompare(a.date)) || (b.id - a.id));
+
+  return `
+    <div class="goal ${done ? "done" : ""}">
+      <div class="goal-top">
+        <div>
+          <div class="goal-name">${escapeHtml(g.name)}</div>
+          ${g.deadline ? `<div class="goal-deadline">Target date: ${formatDate(g.deadline)}</div>` : ""}
+          ${done ? `<span class="badge">Goal reached</span>` : ""}
+        </div>
+        <button class="goal-del" title="Delete goal" onclick="deleteGoal(${g.id})">✕</button>
+      </div>
+
+      <div class="progress-row">
+        <div><span class="saved">${rupees(saved)}</span> <span class="target">/ ${rupees(g.target)}</span></div>
+        <div class="pct">${pct}%</div>
+      </div>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+      <div class="remaining">${done ? "You did it — goal complete!" : rupees(remaining) + " to go"}</div>
+
+      <div class="addmoney">
+        <input class="amt-in" id="dep-amt-${g.id}" type="number" inputmode="numeric" placeholder="Add ₹" min="1" step="50" />
+        <input class="note-in" id="dep-note-${g.id}" type="text" placeholder="Note (optional), e.g. from tuition" />
+        <button onclick="addDeposit(${g.id})">Add</button>
+      </div>
+
+      <div class="deps">
+        <div class="deps-title">Saved so far</div>
+        ${deps.length ? deps.map(d => `
+          <div class="dep">
+            <div class="d-left">${formatDate(d.date)}${d.note ? ` · <span class="d-note">${escapeHtml(d.note)}</span>` : ""}</div>
+            <div class="d-right">
+              <span class="d-amt">+ ${rupees(d.amt)}</span>
+              <button class="d-del" title="Remove" onclick="deleteDeposit(${g.id}, ${d.id})">✕</button>
+            </div>
+          </div>
+        `).join("") : `<div class="no-deps">Nothing added yet. Put in your first amount above.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+window.addGoal = addGoal;
+window.deleteGoal = deleteGoal;
+window.addDeposit = addDeposit;
+window.deleteDeposit = deleteDeposit;
+window.toggleBackup = toggleBackup;
+window.copyBackup = copyBackup;
+window.toggleRestore = toggleRestore;
+window.importBackup = importBackup;
+
+detectSaveMode();
+loadData().then(render);
+</script>
